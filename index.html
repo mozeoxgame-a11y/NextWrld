@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NextWrld — Streetwear</title>
+<style>
+:root{--bg:#0a0a0a;--panel:#121212;--line:#292929;--pink:#ff2e9a;--silver:#aaa;--white:#f5f5f5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.55 Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:10;background:#0a0a0aee;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.topbar{max-width:1200px;margin:auto;padding:16px 22px;display:flex;align-items:center;gap:20px;justify-content:space-between}
+.logo{font-size:22px;font-weight:900;letter-spacing:.13em}.logo span{color:var(--pink);text-shadow:0 0 16px #ff2e9a}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}nav a,.navbtn{font-size:12px;color:#ccc;text-transform:uppercase;letter-spacing:.08em;background:none;border:0;padding:5px}
+nav a:hover,.navbtn:hover{color:var(--pink)}
+main{max-width:1200px;margin:auto;padding:24px 22px 70px}
+.hero{min-height:460px;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,8vw,95px);border:1px solid #252525;background:radial-gradient(ellipse at 75% 40%,#321126 0%,#111 28%,#0a0a0a 65%);position:relative;overflow:hidden}
+.hero:after{content:"X";position:absolute;right:5%;top:-90px;font-size:450px;line-height:1;color:#ff2e9a0d;font-weight:900;transform:rotate(-12deg);pointer-events:none}
+.kicker{color:var(--pink);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+h1,h2,h3{font-weight:900;line-height:1.04;text-transform:uppercase;letter-spacing:.035em}h1{font-size:clamp(44px,9vw,100px);max-width:800px;margin:12px 0}h2{font-size:clamp(28px,5vw,46px);margin:0 0 20px}h3{font-size:18px}
+p{color:#bbb}.btn{display:inline-flex;justify-content:center;align-items:center;background:var(--pink);color:#090909;border:1px solid var(--pink);padding:12px 18px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;transition:.2s;box-shadow:0 0 16px #ff2e9a25}
+.btn:hover{box-shadow:0 0 22px #ff2e9a99;transform:translateY(-2px)}.btn.secondary{background:transparent;color:var(--white);border-color:#555;box-shadow:none}.btn.small{padding:8px 11px;font-size:11px}
+section{margin:62px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);position:relative;transition:.22s}.card:hover{border-color:var(--pink);transform:translateY(-3px);box-shadow:0 8px 28px #ff2e9a12}
+.photo{height:250px;background:linear-gradient(145deg,#161616,#0b0b0b);border:1px solid var(--pink);margin:10px;display:grid;place-items:center;color:#ff77bb;font-size:11px;letter-spacing:.15em;text-align:center;padding:12px}
+.card-info{padding:2px 14px 16px}.card-info h3{margin:8px 0}.price{color:var(--white);font-weight:700}.tag{color:var(--pink);font-size:10px;text-transform:uppercase;letter-spacing:.12em}
+.heart{position:absolute;right:18px;top:18px;border:1px solid #444;border-radius:50%;background:#090909;color:white;width:36px;height:36px;font-size:18px}.heart.active{color:var(--pink);border-color:var(--pink)}
+.panel{padding:24px;background:var(--panel);border:1px solid var(--line);margin:16px 0}.columns{display:grid;grid-template-columns:1fr 1fr;gap:24px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:13px 0}
+input,select,textarea{background:#090909;color:white;border:1px solid #444;padding:11px;width:100%;margin:5px 0 12px}textarea{min-height:110px}
+label{color:#bbb;font-size:12px;text-transform:uppercase;letter-spacing:.07em}table{width:100%;border-collapse:collapse;overflow:auto}td,th{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{color:var(--pink);text-transform:uppercase;font-size:11px}
+.badge{font-size:10px;border:1px solid var(--pink);color:var(--pink);padding:4px 7px;text-transform:uppercase}
+footer{border-top:1px solid var(--line);padding:30px 22px;color:#888;text-align:center;font-size:12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 22px}.filters button{background:#111;border:1px solid #444;color:#ddd;padding:8px 12px;text-transform:uppercase;font-size:11px}.filters button.active{border-color:var(--pink);color:var(--pink)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--pink);color:#090909;padding:12px 18px;z-index:30;font-weight:bold;display:none}
+#modal{position:fixed;inset:0;background:#000c;z-index:20;display:none;align-items:center;justify-content:center;padding:20px}.modalbox{background:#111;border:1px solid var(--pink);padding:24px;width:min(460px,100%);max-height:90vh;overflow:auto}
+.muted{color:#888;font-size:13px}.countdown{font-size:24px;color:var(--pink);font-weight:800;letter-spacing:.1em}
+.hidden{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:210px}.topbar{align-items:flex-start;flex-direction:column;gap:10px}nav{gap:9px}}
+@media(max-width:520px){main{padding:15px 14px 50px}.grid{gap:8px}.photo{height:170px;margin:7px}.card-info{padding:2px 10px 12px}.hero{min-height:380px}.columns{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="topbar">
+<a class="logo" href="#" onclick="go('inicio')">NEXT<span>W</span>RLD</a>
+<nav>
+<a href="#" onclick="go('inicio')">Inicio</a><a href="#" onclick="go('catalogo')">Catálogo</a>
+<a href="#" onclick="go('sobre')">Marca</a><a href="#" onclick="go('tallas')">Tallas</a>
+<a href="#" onclick="go('materiales')">Materiales</a><a href="#" onclick="go('contacto')">Contacto</a>
+<button class="navbtn" onclick="toggleLang()" id="lang">ES / EN</button>
+<button class="navbtn" onclick="go('favoritos')">♡ <span id="wishCount">0</span></button>
+<button class="navbtn" onclick="go('cesta')">CESTA (<span id="cartCount">0</span>)</button>
+<button class="navbtn" onclick="adminEntry()">ADMIN</button>
+</nav>
+</div></header>
+<main id="app"></main>
+<footer>
+<p>Envío gratis desde 100 € · España primero · Próximamente Europa</p>
+<p><a href="#" onclick="go('legal-envios')">Envíos y devoluciones</a> · <a href="#" onclick="go('legal-aviso')">Aviso legal</a> · <a href="#" onclick="go('legal-privacidad')">Privacidad</a> · <a href="#" onclick="go('legal-condiciones')">Condiciones</a></p>
+Versión demo de NextWrld
+</footer>
+<div class="toast" id="toast"></div><div id="modal"></div>
+<script>
+const initialProducts=[
+{id:1,name:"VOID Heavy Hoodie",category:"Sudaderas",price:95,colors:["Negro","Gris humo"],sizes:["XS","S","M","L","XL","XXL"],tag:"Edición limitada",gsm:"420–460 GSM",stock:{"XS":3,"S":4,"M":0,"L":2,"XL":1,"XXL":1},hidden:false},
+{id:2,name:"Afterhours Hoodie",category:"Sudaderas",price:89,colors:["Negro","Rosa polvo"],sizes:["XS","S","M","L","XL","XXL"],tag:"",gsm:"420–460 GSM",stock:{"XS":2,"S":3,"M":4,"L":3,"XL":2,"XXL":1},hidden:false},
+{id:3,name:"District Hoodie",category:"Sudaderas",price:92,colors:["Plata","Negro"],sizes:["XS","S","M","L","XL","XXL"],tag:"",gsm:"420–460 GSM",stock:{"XS":1,"S":2,"M":3,"L":4,"XL":2,"XXL":1},hidden:false},
+{id:4,name:"NRW Cargo Jogger",category:"Joggers",price:78,colors:["Negro","Gris"],sizes:["XS","S","M","L","XL","XXL"],tag:"",gsm:"480 GSM aprox.",stock:{"XS":2,"S":3,"M":4,"L":3,"XL":2,"XXL":1},hidden:false},
+{id:5,name:"Concrete Jogger",category:"Joggers",price:82,colors:["Gris humo","Negro"],sizes:["XS","S","M","L","XL","XXL"],tag:"",gsm:"480 GSM aprox.",stock:{"XS":1,"S":2,"M":2,"L":3,"XL":2,"XXL":1},hidden:false},
+{id:6,name:"Nightshift Jogger",category:"Joggers",price:80,colors:["Negro","Verde oscuro"],sizes:["XS","S","M","L","XL","XXL"],tag:"",gsm:"480 GSM aprox.",stock:{"XS":2,"S":2,"M":3,"L":2,"XL":1,"XXL":1},hidden:false},
+{id:7,name:"Signal Cap",category:"Accesorios",price:35,colors:["Negro","Rosa"],sizes:["Única"],tag:"Agotado",gsm:"Sarga de algodón",stock:{"Única":0},hidden:false}
+];
+let products=JSON.parse(localStorage.nwProducts||"null")||initialProducts;
+let cart=JSON.parse(localStorage.nwCart||"[]"), wishlist=JSON.parse(localStorage.nwWish||"[]"), subscribers=JSON.parse(localStorage.nwSubs||"[]"), orders=JSON.parse(localStorage.nwOrders||"[]"), customers=JSON.parse(localStorage.nwCustomers||"[]");
+let page="inicio",filter="Todos",lang="ES";
+const $=s=>document.querySelector(s), save=()=>{localStorage.nwProducts=JSON.stringify(products);localStorage.nwCart=JSON.stringify(cart);localStorage.nwWish=JSON.stringify(wishlist);localStorage.nwSubs=JSON.stringify(subscribers);localStorage.nwOrders=JSON.stringify(orders);localStorage.nwCustomers=JSON.stringify(customers);updateCounts()};
+function updateCounts(){$("#cartCount").textContent=cart.reduce((a,x)=>a+x.qty,0);$("#wishCount").textContent=wishlist.length}
+function toast(t){let x=$("#toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",2400)}
+function photo(){return '<div class="photo">FOTO PRÓXIMAMENTE</div>'}
+function card(p){return `<article class="card">${p.tag?`<span class="badge" style="position:absolute;left:18px;top:18px">${p.tag}</span>`:""}<button class="heart ${wishlist.includes(p.id)?"active":""}" onclick="wish(${p.id})">♡</button><a href="#" onclick="productPage(${p.id})">${photo()}</a><div class="card-info"><span class="tag">${p.category}</span><h3><a href="#" onclick="productPage(${p.id})">${p.name}</a></h3><div class="row"><span class="price">${p.price} €</span><button class="btn small" onclick="productPage(${p.id})">Ver</button></div></div></article>`}
+function go(p){page=p;render();window.scrollTo(0,0)}
+function render(){
+updateCounts();let app=$("#app");
+if(page==="inicio")app.innerHTML=`<div class="hero"><span class="kicker">Streetwear premium · Drop 01</span><h1>Vestir el<br>próximo mundo.</h1><p>Piezas de gramaje alto. Diseño preciso. Producción limitada.</p><div><button class="btn" onclick="go('catalogo')">Ver colección</button></div></div>
+<section><div class="section-head"><div><span class="kicker">Acceso limitado</span><h2>Drop limitado</h2></div><div class="countdown" id="timer">07 : 12 : 44 : 09</div></div><p>Unidades seleccionadas. Cuando se agotan, no se reponen.</p>${photo()}</section>
+<section><div class="section-head"><div><span class="kicker">Selección</span><h2>Destacados</h2></div><button class="btn secondary" onclick="go('catalogo')">Ver catálogo</button></div><div class="grid">${products.filter(p=>!p.hidden).slice(0,4).map(card).join("")}</div></section>
+<section><span class="kicker">Recién llegado</span><h2>Novedades</h2><p>El primer drop de NextWrld explora siluetas amplias, tonos oscuros y materiales de alto gramaje.</p><button class="btn secondary" onclick="go('catalogo')">Explorar novedades</button></section>
+<section><span class="kicker">Comunidad</span><h2>Reseñas</h2><div class="grid">${["“El peso y el corte se sienten distintos.” — Alex M.","“Silueta limpia. Detalles muy cuidados.” — Sam R.","“La hoodie se ha convertido en mi uniforme.” — Dani L."].map(t=>`<div class="panel">${t}<p>★★★★★ · Compra de ejemplo</p></div>`).join("")}</div></section>
+<section class="panel"><span class="kicker">Sin ruido. Solo drops.</span><h2>Entérate del próximo drop</h2><form onsubmit="subscribe(event)"><input required type="email" placeholder="Tu correo electrónico"><button class="btn">Apuntarme</button></form><p class="muted">Demo: el registro se guarda solo en este navegador.</p></section>`;
+else if(page==="catalogo") app.innerHTML=`<span class="kicker">Colección 01</span><h2>Catálogo</h2><p>Precios de ejemplo · Fotos próximamente.</p><div class="filters">${["Todos","Sudaderas","Joggers","Accesorios"].map(x=>`<button class="${filter===x?"active":""}" onclick="setFilter('${x}')">${x}</button>`).join("")}</div><div class="grid">${products.filter(p=>!p.hidden&&(filter==="Todos"||p.category===filter)).map(card).join("")}</div>`;
+else if(page==="product") app.innerHTML=productMarkup(window.currentProduct);
+else if(page==="favoritos")app.innerHTML=`<span class="kicker">Guardados</span><h2>Lista de deseos</h2><div class="grid">${products.filter(p=>wishlist.includes(p.id)).map(card).join("")||"<p>Aún no has guardado productos.</p>"}</div>`;
+else if(page==="cesta")app.innerHTML=cartPage();
+else if(page==="checkout")app.innerHTML=checkoutPage();
+else if(page==="sobre")app.innerHTML=`<span class="kicker">La marca</span><h2>Sobre NextWrld</h2><div class="panel"><p>NextWrld nace como un proyecto independiente centrado en prendas urbanas de construcción sólida y líneas limpias. Cada pieza se plantea desde el uso, el material y la proporción.</p><p>Esta página contiene texto de ejemplo. La historia y los datos de marca se podrán sustituir cuando estén definidos.</p></div>`;
+else if(page==="tallas")app.innerHTML=`<span class="kicker">Ajuste</span><h2>Guía de tallas</h2><p>Medidas de ejemplo en centímetros. Recomendamos medir una prenda propia.</p><div class="panel"><table><tr><th>Talla</th><th>Pecho</th><th>Largo hoodie</th><th>Cintura jogger</th></tr>${["XS","S","M","L","XL","XXL"].map((x,i)=>`<tr><td>${x}</td><td>${100+i*6}</td><td>${64+i*2}</td><td>${68+i*6}</td></tr>`).join("")}</table></div>`;
+else if(page==="materiales")app.innerHTML=`<span class="kicker">Construcción</span><h2>Materiales y cuidados</h2><div class="panel"><h3>Gramaje alto</h3><p>Sudaderas: tejido de ejemplo entre 420–460 GSM. Joggers: aproximadamente 480 GSM. Composición y especificaciones finales pendientes de confirmación.</p><h3>Cuidados</h3><p>Lavar del revés en frío con colores similares. Evitar lejía. No planchar directamente sobre estampados. Seguir siempre la etiqueta de la prenda.</p></div>`;
+else if(page==="contacto")app.innerHTML=`<span class="kicker">Estamos disponibles</span><h2>Contacto</h2><div class="columns"><form class="panel" onsubmit="event.preventDefault();toast('Mensaje de demostración enviado')"><label>Nombre</label><input required><label>Correo</label><input type="email" required><label>Mensaje</label><textarea required></textarea><button class="btn">Enviar mensaje</button></form><div class="panel"><h3>Datos de ejemplo</h3><p>Correo: hola@nextwrld.example</p><p>España · Redes sociales próximamente</p><p class="muted">Sustituye estos datos por los de contacto reales.</p></div></div>`;
+else if(page.startsWith("legal-"))app.innerHTML=legalPage(page);
+else if(page==="admin")app.innerHTML=adminPage();
+else app.innerHTML="<h2>Página no encontrada</h2>";
+}
+function setFilter(x){filter=x;render()}
+function productPage(id){window.currentProduct=products.find(p=>p.id===id);go("product")}
+function productMarkup(p){if(!p)return "<h2>Producto no encontrado</h2>";return `<span class="kicker">${p.category} / NRW-${String(p.id).padStart(3,"0")}</span><div class="columns"><div>${photo()}${photo()}</div><div><h2>${p.name}</h2><p class="price">${p.price} €</p>${p.tag?`<span class="badge">${p.tag}</span>`:""}<p>Diseñado para uso diario. Acabado premium de ejemplo.</p><label>Talla</label><select id="size">${p.sizes.map(s=>`<option ${p.stock[s]===0?"disabled":""}>${s}${p.stock[s]===0?" — Agotado":""}</option>`).join("")}</select><label>Color</label><select id="color">${p.colors.map(c=>`<option>${c}</option>`).join("")}</select><div class="row"><button class="btn" onclick="addCart(${p.id})">Añadir a la cesta</button><button class="btn secondary" onclick="wish(${p.id})">♡ Guardar</button></div><div class="panel"><h3>Ficha técnica</h3><p>Gramaje: ${p.gsm}<br>Tallas: XS–XXL<br>Colores: ${p.colors.join(", ")}</p></div><h3>Reseñas</h3><p>★★★★★ “Buen ajuste y tejido con cuerpo.” — Reseña de demostración</p></div></div>`}
+function wish(id){wishlist.includes(id)?wishlist=wishlist.filter(x=>x!==id):wishlist.push(id);save();if(page==="favoritos"||page==="catalogo"||page==="inicio")render();toast("Lista de deseos actualizada")}
+function addCart(id){let p=products.find(x=>x.id===id),size=$("#size")?.value||p.sizes[0],color=$("#color")?.value||p.colors[0];if(p.stock[size]===0){toast("Esta talla está agotada");return}let found=cart.find(x=>x.id===id&&x.size===size&&x.color===color);if(found)found.qty++;else cart.push({id,size,color,qty:1});save();toast("Añadido a la cesta")}
+function total(){return cart.reduce((s,x)=>s+(products.find(p=>p.id===x.id)?.price||0)*x.qty,0)}
+function cartPage(){return `<span class="kicker">Tu selección</span><h2>Cesta</h2>${cart.length?cart.map((x,i)=>{let p=products.find(p=>p.id===x.id);return `<div class="row"><div><b>${p?.name||"Producto"}</b><p class="muted">${x.size} · ${x.color} · ${p?.price} €</p></div><div><button class="btn small secondary" onclick="qty(${i},-1)">−</button> ${x.qty} <button class="btn small secondary" onclick="qty(${i},1)">+</button> <button class="btn small secondary" onclick="removeCart(${i})">Quitar</button></div></div>`}).join(""):`<p>Tu cesta está vacía.</p>`}<div class="panel"><p>Subtotal <b>${total().toFixed(2)} €</b></p><p class="muted">${total()>=100?"Envío gratis":"Envío gratis a partir de 100 €"}</p><button class="btn" ${cart.length?"":"disabled"} onclick="go('checkout')">Continuar al pago</button></div>`}
+function qty(i,n){cart[i].qty+=n;if(cart[i].qty<=0)cart.splice(i,1);save();render()}
+function removeCart(i){cart.splice(i,1);save();render()}
+function checkoutPage(){return `<span class="kicker">Demo segura · Sin cobro real</span><h2>Pago de demostración</h2><div class="columns"><form class="panel" onsubmit="finishOrder(event)"><label>Nombre completo</label><input required><label>Correo electrónico</label><input type="email" required><label>Dirección de envío</label><input required><label>Método de pago (solo visual)</label><select><option>Tarjeta de crédito / débito — simulación</option><option>PayPal — simulación</option><option>Otros métodos — próximamente</option></select><p class="muted">No introduzcas datos bancarios. Esta demo no conecta con pasarelas de pago.</p><button class="btn">Realizar pedido de demostración</button></form><div class="panel"><h3>Resumen</h3><p>${cart.length} línea(s) · Total <b>${total().toFixed(2)} €</b></p><p>Envío gratis desde 100 €. España prioritario; Europa próximamente.</p></div></div>`}
+function finishOrder(e){e.preventDefault();let email=e.target.querySelector('input[type=email]').value;orders.unshift({id:"NW-"+Date.now().toString().slice(-6),status:"Pendiente demo",total:total().toFixed(2),email});customers.push({email});cart=[];save();app.innerHTML=`<div class="panel"><span class="kicker">Confirmación</span><h2>Pedido de demostración realizado</h2><p>No se ha realizado ningún cobro. Gracias por probar NextWrld.</p><button class="btn" onclick="go('inicio')">Volver al inicio</button></div>`}
+function subscribe(e){e.preventDefault();let v=e.target.querySelector("input").value;subscribers.push(v);save();e.target.reset();toast("Suscripción de demostración guardada")}
+function legalPage(p){let names={"legal-envios":"Política de envíos y devoluciones","legal-aviso":"Aviso legal","legal-privacidad":"Política de privacidad","legal-condiciones":"Condiciones generales de contratación"};return `<span class="kicker">Información</span><h2>${names[p]}</h2><div class="panel"><span class="badge">DEMO – texto provisional</span><p>Este contenido es solo un ejemplo para la maqueta de NextWrld y no constituye asesoramiento legal ni información comercial definitiva.</p><p>Completa esta página con los datos del titular, plazos, procedimientos, derechos y condiciones aplicables antes de publicar la tienda. No uses esta demo para tramitar pedidos reales.</p></div>`}
+function adminEntry(){showModal(`<h2>Acceso administración</h2><p class="muted">Demo: usuario <b>admin</b> · contraseña <b>nextwrld</b></p><form onsubmit="login(event)"><label>Usuario</label><input id="au" required><label>Contraseña</label><input id="ap" type="password" required><button class="btn">Entrar</button> <button type="button" class="btn secondary" onclick="closeModal()">Cancelar</button></form>`)}
+function login(e){e.preventDefault();if($("#au").value==="admin"&&$("#ap").value==="nextwrld"){closeModal();go("admin")}else toast("Usuario o contraseña incorrectos")}
+function adminPage(){return `<span class="kicker">Zona privada · Demo</span><h2>Administración</h2><p>Herramientas sencillas para practicar. Los cambios se guardan en este navegador.</p><div class="filters">${["Pedidos","Productos","Inventario","Clientes","Suscriptores"].map((x,i)=>`<button onclick="adminTab(${i})">${x}</button>`).join("")}</div><div id="adminContent">${adminTabMarkup(0)}</div>`}
+function adminTab(i){$("#adminContent").innerHTML=adminTabMarkup(i)}
+function adminTabMarkup(i){
+if(i===0)return `<h3>Pedidos</h3>${orders.length?orders.map(o=>`<div class="row">${o.id} · ${o.email} · ${o.total} € <span class="badge">${o.status}</span></div>`).join(""):"<p>No hay pedidos de demostración todavía.</p>"}`;
+if(i===1)return `<div class="section-head"><h3>Productos</h3><button class="btn small" onclick="editProduct()">+ Añadir producto</button></div>${products.map(p=>`<div class="row"><div><b>${p.name}</b> · ${p.price} € ${p.hidden?"· Oculto":""}</div><div><button class="btn small secondary" onclick="editProduct(${p.id})">Editar</button> <button class="btn small secondary" onclick="hideProduct(${p.id})">${p.hidden?"Mostrar":"Ocultar"}</button></div></div>`).join("")}`;
+if(i===2)return `<h3>Inventario por talla</h3>${products.map(p=>`<div class="panel"><b>${p.name}</b><div class="row">${Object.entries(p.stock).map(([s,n])=>`<label>${s}<input type="number" min="0" value="${n}" style="width:65px" onchange="stockChange(${p.id},'${s}',this.value)"></label>`).join("")}</div></div>`).join("")}`;
+if(i===3)return `<h3>Clientes de demostración</h3>${customers.length?customers.map(c=>`<div class="row">${c.email}</div>`).join(""):"<p>Aún no hay clientes registrados desde la demo.</p>"}`;
+return `<h3>Suscriptores de newsletter</h3>${subscribers.length?subscribers.map(s=>`<div class="row">${s}</div>`).join(""):"<p>Aún no hay suscriptores.</p>"}`;
+}
+function editProduct(id){let p=id?products.find(x=>x.id===id):null;showModal(`<h2>${p?"Editar":"Añadir"} producto</h2><form onsubmit="saveProduct(event,${id||"null"})"><label>Nombre</label><input id="pn" required value="${p?.name||""}"><label>Categoría</label><select id="pc">${["Sudaderas","Joggers","Accesorios"].map(c=>`<option ${p?.category===c?"selected":""}>${c}</option>`).join("")}</select><label>Precio (€)</label><input id="pp" type="number" min="0" required value="${p?.price||""}"><label>Colores (separados por coma)</label><input id="pcolors" value="${p?.colors.join(", ")||"Negro, Gris"}"><label>Gramaje / material</label><input id="pgsm" value="${p?.gsm||"420–460 GSM"}"><label>Etiqueta</label><input id="ptag" value="${p?.tag||""}"><button class="btn">Guardar producto</button> <button type="button" class="btn secondary" onclick="closeModal()">Cancelar</button></form>`)}
+function saveProduct(e,id){e.preventDefault();let p=id?products.find(x=>x.id===id):{id:Date.now(),sizes:["XS","S","M","L","XL","XXL"],stock:{XS:0,S:0,M:0,L:0,XL:0,XXL:0},hidden:false};p.name=$("#pn").value;p.category=$("#pc").value;p.price=Number($("#pp").value);p.colors=$("#pcolors").value.split(",").map(x=>x.trim()).filter(Boolean);p.gsm=$("#pgsm").value;p.tag=$("#ptag").value;if(!id)products.push(p);save();closeModal();render();toast("Producto guardado")}
+function hideProduct(id){let p=products.find(x=>x.id===id);p.hidden=!p.hidden;save();render()}
+function stockChange(id,size,val){let p=products.find(x=>x.id===id);p.stock[size]=Math.max(0,Number(val));save();toast("Inventario actualizado")}
+function showModal(html){$("#modal").innerHTML=`<div class="modalbox">${html}</div>`;$("#modal").style.display="flex"}
+function closeModal(){$("#modal").style.display="none"}
+function toggleLang(){lang=lang==="ES"?"EN":"ES";$("#lang").textContent=lang+" / "+(lang==="ES"?"EN":"ES");document.documentElement.lang=lang.toLowerCase();if(page==="inicio"&&lang==="EN"){$(".hero h1").innerHTML="Wear the<br>next world.";$(".hero p").textContent="Heavyweight pieces. Precise design. Limited production.";$(".hero .btn").textContent="View collection"}else render()}
+save();render();
+</script>
+</body>
+</html>
